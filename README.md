@@ -37,6 +37,8 @@ After a day of work there are twenty apps open and quitting them one by one from
 **Homebrew**
 
 ```sh
+brew tap parthmudgal15105/tap
+brew trust parthmudgal15105/tap   # Homebrew 7+ asks once for any third-party tap
 brew install --cask parthmudgal15105/tap/closer
 ```
 
