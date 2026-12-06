@@ -1,0 +1,26 @@
+# SwiftPM and build output
+.build/
+.swiftpm/
+build/
+release/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Temporary files from icon fallback updates
+/Assets/.closer-fallback.*
+
+# macOS
+.DS_Store
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile

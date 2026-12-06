@@ -1,0 +1,29 @@
+{
+  "fill": {
+    "solid": "srgb:0.020,0.400,0.435,1.000"
+  },
+  "fill-specializations": [
+    { "appearance": "dark", "value": "system-dark" }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "fill-specializations": [
+            { "appearance": "dark", "value": { "solid": "srgb:0.350,0.900,0.880,1.000" } }
+          ],
+          "image-name": "Closer.svg",
+          "name": "Closer monogram"
+        }
+      ],
+      "name": "Closer",
+      "blend-mode-specializations": [
+        { "appearance": "dark", "value": "normal" }
+      ],
+      "translucency": { "enabled": false, "value": 0 }
+    }
+  ],
+  "supported-platforms": {
+    "squares": ["macOS"]
+  }
+}

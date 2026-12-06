@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Core tests
+        # CloserAppTests and scripts/smoke-test.sh need a logged-in GUI session; run them locally.
+        run: swift test --filter CloserCoreTests
+      - name: Packaging tests (simulated tools)
+        run: ./scripts/test-build-app.sh
+      - name: Icon pipeline tests (simulated tools)
+        run: ./scripts/test-build-icon.sh
+      - name: Release pipeline tests (simulated signing, nothing uploaded)
+        run: ./scripts/test-build-release.sh
+      - name: Package app (ad-hoc signed)
+        run: |
+          ./scripts/build-app.sh
+          codesign --verify --strict build/Closer.app
